@@ -8,16 +8,16 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <main>
-    <div class="card">
-      <span class="badge">Runs locally in your browser</span>
+  <main class="alda-main">
+    <div class="alda-card">
       <h1>PDF Cleaner</h1>
-      <p>
+      <p class="alda-tagline">Runs locally in your browser</p>
+      <p class="intro">
         Having trouble uploading PDFs because a portal reports JavaScript or
         unsupported actions? This tool rebuilds static copies of their pages.
       </p>
 
-      <label class="drop" id="drop">
+      <label class="drop-zone" id="drop">
         <strong>Choose PDFs or drop them here</strong>
         <span>Up to 50 files, 50 MB each</span>
         <input id="file" type="file" accept=".pdf,application/pdf" multiple>
@@ -27,13 +27,13 @@
         <ul id="file-list" class="file-list" aria-label="Selected files"></ul>
       </div>
 
-      <div class="actions">
-        <button id="clean" type="button" disabled>Clean PDFs</button>
-        <button id="zip" type="button" class="secondary" hidden>Download all (.zip)</button>
-        <button id="clear" type="button" class="link" hidden>Clear list</button>
+      <div class="alda-btn-row">
+        <button id="clean" type="button" class="alda-btn alda-btn-primary" disabled>Clean PDFs</button>
+        <button id="zip" type="button" class="alda-btn alda-btn-accent" hidden>Download all (.zip)</button>
+        <button id="clear" type="button" class="alda-btn alda-btn-secondary" hidden>Clear list</button>
       </div>
 
-      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <div id="status" class="alda-status-msg" role="status" aria-live="polite"></div>
 
       <div class="fine">
         <p>
