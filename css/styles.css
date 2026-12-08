@@ -1,0 +1,262 @@
+:root {
+  --text: #17283a;
+  --muted: #42566b;
+  --bg: #f3f6fa;
+  --card: #ffffff;
+  --border: #dbe3ed;
+  --row-bg: #f8fbff;
+  --drop-bg: #f8fbff;
+  --drop-border: #9ab0c7;
+  --drop-over-bg: #eaf4ff;
+  --drop-over-border: #176fc1;
+  --primary: #0867b4;
+  --success-btn: #147451;
+  --badge-bg: #e4f5ef;
+  --badge-text: #145c50;
+  --success: #116344;
+  --error: #ad2929;
+  --focus: #ed9d25;
+
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #eaf2fb;
+    --muted: #b6c5d4;
+    --bg: #111b28;
+    --card: #1c2a3a;
+    --border: #35465b;
+    --row-bg: #213144;
+    --drop-bg: #243448;
+    --drop-border: #718ba4;
+    --drop-over-bg: #294969;
+    --badge-bg: #193f39;
+    --badge-text: #a7e6d4;
+    --success: #8ce0b3;
+    --error: #ffaaaa;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 720px;
+  margin: clamp(25px, 7vw, 85px) auto;
+  padding: 0 18px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: clamp(20px, 5vw, 36px);
+  box-shadow: 0 8px 30px #1a35500d;
+}
+
+h1 {
+  font-size: clamp(1.7rem, 4vw, 2.2rem);
+  margin: 0 0 10px;
+}
+
+p {
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.badge {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-size: 0.83rem;
+  font-weight: 650;
+}
+
+/* Drop zone */
+.drop {
+  position: relative;
+  display: block;
+  margin: 22px 0 16px;
+  padding: 34px 18px;
+  border: 2px dashed var(--drop-border);
+  border-radius: 12px;
+  background: var(--drop-bg);
+  text-align: center;
+  cursor: pointer;
+}
+
+.drop.over {
+  background: var(--drop-over-bg);
+  border-color: var(--drop-over-border);
+}
+
+.drop strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.drop span {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* Visually hidden but still keyboard-accessible */
+.drop input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* File list */
+.file-list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.file-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  border-radius: 8px;
+  background: var(--row-bg);
+}
+
+.file-row.done {
+  border-left-color: var(--success-btn);
+}
+
+.file-row.error {
+  border-left-color: var(--error);
+}
+
+.file-row.working {
+  border-left-color: var(--primary);
+}
+
+.file-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.file-name {
+  display: block;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+.file-meta {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.file-row.error .file-meta {
+  color: var(--error);
+}
+
+.file-row.done .file-meta {
+  color: var(--success);
+}
+
+/* Buttons */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+button,
+.download {
+  display: inline-block;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--primary);
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: var(--success-btn);
+}
+
+button.link,
+button.remove {
+  background: transparent;
+  color: var(--muted);
+  text-decoration: underline;
+  padding: 6px 8px;
+  font-weight: 500;
+}
+
+.download {
+  padding: 8px 14px;
+  background: var(--success-btn);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+.download:focus-visible,
+.drop:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Status */
+.status {
+  min-height: 24px;
+  margin-top: 14px;
+}
+
+.status.error {
+  color: var(--error);
+}
+
+.status.success {
+  color: var(--success);
+}
+
+/* Small print */
+.fine {
+  margin-top: 25px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  font-size: 0.86rem;
+}
+
+.fine p {
+  margin: 0 0 12px;
+}
+
+.fine p:last-child {
+  margin-bottom: 0;
+}
