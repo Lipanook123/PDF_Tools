@@ -1,128 +1,264 @@
+/* ============================================================================
+   PDF Cleaner — styles
+   Uses the ALDA design system tokens and components
+   (based on Canon Wright Light High Contrast).
+   ============================================================================ */
+
+/* ============================================================================
+   TOKENS
+   ============================================================================ */
 :root {
-  --text: #17283a;
-  --muted: #42566b;
-  --bg: #f3f6fa;
-  --card: #ffffff;
-  --border: #dbe3ed;
-  --row-bg: #f8fbff;
-  --drop-bg: #f8fbff;
-  --drop-border: #9ab0c7;
-  --drop-over-bg: #eaf4ff;
-  --drop-over-border: #176fc1;
-  --primary: #0867b4;
-  --success-btn: #147451;
-  --badge-bg: #e4f5ef;
-  --badge-text: #145c50;
-  --success: #116344;
-  --error: #ad2929;
-  --focus: #ed9d25;
+  /* Brand */
+  --alda-accent:           #5a8a09;
+  --alda-accent-hover:     #4a7408;
 
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  color: var(--text);
-  background: var(--bg);
+  /* Backgrounds */
+  --alda-bg:               #ffffff;
+  --alda-bg-subtle:        #f8f8f8;
+  --alda-bg-tertiary:      #f1f3f4;
+
+  /* Text */
+  --alda-text:             #000000;
+  --alda-text-muted:       #595959;
+  --alda-text-inverse:     #ffffff;
+
+  /* Borders */
+  --alda-border:           #000000;
+  --alda-border-width:     2px;
+  --alda-border-focus:     #0066cc;
+
+  /* Semantic states */
+  --alda-success:          #14532d;
+  --alda-success-bg:       #f0fdf4;
+  --alda-error:            #991b1b;
+  --alda-error-bg:         #fef2f2;
+  --alda-info:             #1d4ed8;
+  --alda-info-bg:          #eff6ff;
+
+  /* Shadows */
+  --alda-shadow-sm:        0 1px 3px rgba(0,0,0,0.2);
+  --alda-shadow-md:        0 4px 12px rgba(0,0,0,0.25);
+
+  /* Radius */
+  --alda-radius-sm:  4px;
+  --alda-radius:     6px;
+  --alda-radius-md:  8px;
+  --alda-radius-lg:  12px;
+  --alda-radius-full: 9999px;
+
+  /* Spacing */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.25rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-10: 2.5rem;
+  --sp-12: 3rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #eaf2fb;
-    --muted: #b6c5d4;
-    --bg: #111b28;
-    --card: #1c2a3a;
-    --border: #35465b;
-    --row-bg: #213144;
-    --drop-bg: #243448;
-    --drop-border: #718ba4;
-    --drop-over-bg: #294969;
-    --badge-bg: #193f39;
-    --badge-text: #a7e6d4;
-    --success: #8ce0b3;
-    --error: #ffaaaa;
-  }
-}
+/* ============================================================================
+   RESET + BASE
+   ============================================================================ */
+*, *::before, *::after { box-sizing: border-box; }
 
-* {
-  box-sizing: border-box;
+html {
+  background: var(--alda-bg);
+  color: var(--alda-text);
+  font-family: 'Raleway', 'Open Sans', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
 body {
   margin: 0;
-}
-
-main {
-  max-width: 720px;
-  margin: clamp(25px, 7vw, 85px) auto;
-  padding: 0 18px;
-}
-
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: clamp(20px, 5vw, 36px);
-  box-shadow: 0 8px 30px #1a35500d;
+  background: var(--alda-bg-subtle);
+  color: var(--alda-text);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 h1 {
-  font-size: clamp(1.7rem, 4vw, 2.2rem);
-  margin: 0 0 10px;
+  font-family: 'Alice', 'Raleway', serif;
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1.25;
+  margin: 0 0 var(--sp-3);
 }
 
-p {
-  line-height: 1.55;
-  color: var(--muted);
+p { margin: 0 0 var(--sp-3); }
+p:last-child { margin-bottom: 0; }
+
+/* Keep the hidden attribute working on elements with their own display */
+[hidden] { display: none !important; }
+
+::selection {
+  background: rgba(0,102,204,0.2);
+  color: var(--alda-text);
 }
 
-.badge {
-  display: inline-block;
-  margin-bottom: 18px;
-  padding: 5px 10px;
-  border-radius: 20px;
-  background: var(--badge-bg);
-  color: var(--badge-text);
-  font-size: 0.83rem;
-  font-weight: 650;
+/* ============================================================================
+   LINKS & FOCUS
+   ============================================================================ */
+a {
+  color: var(--alda-border-focus);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: var(--alda-border-width) solid var(--alda-border-focus);
+  outline-offset: 2px;
+  border-radius: var(--alda-radius-sm);
 }
 
-/* Drop zone */
-.drop {
+/* ============================================================================
+   LAYOUT
+   ============================================================================ */
+.alda-main {
+  flex: 1;
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--sp-10) var(--sp-6) var(--sp-12);
+}
+
+.alda-card {
+  background: var(--alda-bg);
+  border: var(--alda-border-width) solid var(--alda-border);
+  border-radius: var(--alda-radius-lg);
+  box-shadow: var(--alda-shadow-md);
+  padding: var(--sp-8) var(--sp-10);
+}
+
+.alda-tagline {
+  font-size: 0.85rem;
+  color: var(--alda-text-muted);
+  margin-bottom: var(--sp-4);
+}
+
+.intro {
+  color: var(--alda-text-muted);
+  font-size: 0.95rem;
+}
+
+/* ============================================================================
+   BUTTONS
+   ============================================================================ */
+button { font-family: inherit; }
+
+.alda-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-5);
+  border: var(--alda-border-width) solid transparent;
+  border-radius: var(--alda-radius);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+  white-space: nowrap;
+}
+
+.alda-btn:focus-visible {
+  outline: var(--alda-border-width) solid var(--alda-border-focus);
+  outline-offset: 2px;
+}
+
+.alda-btn:disabled,
+.alda-btn[aria-disabled="true"] {
+  background: #595959 !important;
+  color: #fff !important;
+  border-color: #595959 !important;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.alda-btn-primary {
+  background: var(--alda-text);
+  color: var(--alda-text-inverse);
+  border-color: var(--alda-text);
+}
+.alda-btn-primary:hover { background: #333; border-color: #333; }
+.alda-btn-primary:active { background: #1a1a1a; }
+
+.alda-btn-secondary {
+  background: var(--alda-bg);
+  color: var(--alda-text);
+  border-color: var(--alda-text);
+}
+.alda-btn-secondary:hover { background: var(--alda-bg-tertiary); }
+.alda-btn-secondary:active { background: #e8eaed; }
+
+.alda-btn-accent {
+  background: var(--alda-accent);
+  color: #fff;
+  border-color: var(--alda-accent);
+}
+.alda-btn-accent:hover { background: var(--alda-accent-hover); border-color: var(--alda-accent-hover); }
+
+.alda-btn-sm {
+  font-size: 0.8125rem;
+  padding: 0.2rem var(--sp-3);
+}
+
+.alda-btn-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-4);
+  flex-wrap: wrap;
+}
+
+/* ============================================================================
+   UPLOAD (drop zone)
+   ============================================================================ */
+.drop-zone {
   position: relative;
   display: block;
-  margin: 22px 0 16px;
-  padding: 34px 18px;
-  border: 2px dashed var(--drop-border);
-  border-radius: 12px;
-  background: var(--drop-bg);
+  margin: var(--sp-6) 0 var(--sp-4);
+  border: var(--alda-border-width) dashed #777;
+  border-radius: var(--alda-radius-md);
+  padding: var(--sp-8) var(--sp-6);
   text-align: center;
   cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  background: var(--alda-bg);
 }
 
-.drop.over {
-  background: var(--drop-over-bg);
-  border-color: var(--drop-over-border);
+.drop-zone:hover,
+.drop-zone.drag-over { border-color: var(--alda-accent); background: var(--alda-success-bg); }
+
+.drop-zone:focus-within {
+  outline: var(--alda-border-width) solid var(--alda-border-focus);
+  outline-offset: 2px;
 }
 
-.drop strong {
-  display: block;
-  margin-bottom: 5px;
-}
-
-.drop span {
-  font-size: 0.9rem;
-  color: var(--muted);
-}
+.drop-zone strong { display: block; margin-bottom: var(--sp-1); }
+.drop-zone span { font-size: 0.9rem; color: var(--alda-text-muted); }
 
 /* Visually hidden but still keyboard-accessible */
-.drop input {
+.drop-zone input {
   position: absolute;
   width: 1px;
   height: 1px;
   opacity: 0;
 }
 
-/* File list */
+/* ============================================================================
+   FILE LIST
+   ============================================================================ */
 .file-list {
   list-style: none;
-  margin: 0 0 16px;
+  margin: 0;
   padding: 0;
   max-height: 360px;
   overflow-y: auto;
@@ -131,132 +267,78 @@ p {
 .file-row {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 8px;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-left-width: 4px;
-  border-radius: 8px;
-  background: var(--row-bg);
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--alda-bg-subtle);
+  border: var(--alda-border-width) solid var(--alda-border);
+  border-left-width: 6px;
+  border-radius: var(--alda-radius-md);
 }
+.file-row:last-child { margin-bottom: 0; }
 
-.file-row.done {
-  border-left-color: var(--success-btn);
-}
+.file-row.working { border-left-color: var(--alda-info); background: var(--alda-info-bg); }
+.file-row.done    { border-left-color: var(--alda-success); background: var(--alda-success-bg); }
+.file-row.error   { border-left-color: var(--alda-error); background: var(--alda-error-bg); }
 
-.file-row.error {
-  border-left-color: var(--error);
-}
-
-.file-row.working {
-  border-left-color: var(--primary);
-}
-
-.file-info {
-  flex: 1;
-  min-width: 0;
-}
+.file-info { flex: 1; min-width: 0; }
 
 .file-name {
   display: block;
   overflow-wrap: anywhere;
-  font-weight: 600;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
 .file-meta {
   display: block;
-  font-size: 0.85rem;
-  color: var(--muted);
+  font-size: 0.8rem;
+  color: var(--alda-text-muted);
 }
+.file-row.working .file-meta { color: var(--alda-info); }
+.file-row.done .file-meta    { color: var(--alda-success); font-weight: 600; }
+.file-row.error .file-meta   { color: var(--alda-error); font-weight: 600; }
 
-.file-row.error .file-meta {
-  color: var(--error);
+/* ============================================================================
+   STATUS + SMALL PRINT
+   ============================================================================ */
+.alda-status-msg {
+  min-height: 1.5em;
+  margin-top: var(--sp-3);
+  font-size: 0.875rem;
+  color: var(--alda-text-muted);
 }
+.alda-status-msg.error   { color: var(--alda-error); font-weight: 600; }
+.alda-status-msg.success { color: var(--alda-success); font-weight: 600; }
 
-.file-row.done .file-meta {
-  color: var(--success);
-}
-
-/* Buttons */
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
-button,
-.download {
-  display: inline-block;
-  padding: 12px 18px;
-  border: 0;
-  border-radius: 9px;
-  background: var(--primary);
-  color: #fff;
-  font: inherit;
-  font-weight: 650;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-button.secondary {
-  background: var(--success-btn);
-}
-
-button.link,
-button.remove {
-  background: transparent;
-  color: var(--muted);
-  text-decoration: underline;
-  padding: 6px 8px;
-  font-weight: 500;
-}
-
-.download {
-  padding: 8px 14px;
-  background: var(--success-btn);
-  font-size: 0.9rem;
-  white-space: nowrap;
-}
-
-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-button:focus-visible,
-.download:focus-visible,
-.drop:focus-within {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
-}
-
-/* Status */
-.status {
-  min-height: 24px;
-  margin-top: 14px;
-}
-
-.status.error {
-  color: var(--error);
-}
-
-.status.success {
-  color: var(--success);
-}
-
-/* Small print */
 .fine {
-  margin-top: 25px;
-  padding-top: 18px;
-  border-top: 1px solid var(--border);
-  font-size: 0.86rem;
+  margin-top: var(--sp-6);
+  padding-top: var(--sp-4);
+  border-top: 1px solid #ccc;
+  font-size: 0.85rem;
+  color: var(--alda-text-muted);
+}
+.fine strong { color: var(--alda-text); }
+
+/* ============================================================================
+   RESPONSIVE
+   ============================================================================ */
+@media (max-width: 720px) {
+  .alda-main { padding: var(--sp-6) var(--sp-4) var(--sp-10); }
+  .alda-card { padding: var(--sp-6); }
 }
 
-.fine p {
-  margin: 0 0 12px;
+@media (max-width: 480px) {
+  .file-row { flex-wrap: wrap; }
 }
 
-.fine p:last-child {
-  margin-bottom: 0;
+/* ============================================================================
+   REDUCED MOTION
+   ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
