@@ -40,14 +40,16 @@
   // Helpers
   // ---------------------------------------------------------------------------
 
-  const formatMB = (bytes) =>
-    bytes < 1024 * 1024 ? Math.max(1, Math.round(bytes / 1024)) + ' KB' : (bytes / 1024 / 1024).toFixed(2) + ' MB';
+  const formatSize = (bytes) =>
+    bytes < 1024 * 1024
+      ? Math.max(1, Math.round(bytes / 1024)) + ' KB'
+      : (bytes / 1024 / 1024).toFixed(2) + ' MB';
   const isPdf = (file) => file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
   const cleanedName = (name) => name.replace(/\.pdf$/i, '') + '_cleaned.pdf';
 
   function setStatus(message, type = '') {
     el.status.textContent = message;
-    el.status.className = type ? `status ${type}` : 'status';
+    el.status.className = type ? `alda-status-msg ${type}` : 'alda-status-msg';
   }
 
   function releaseUrl(item) {
@@ -90,14 +92,14 @@
 
     const meta = document.createElement('span');
     meta.className = 'file-meta';
-    meta.textContent = item.message || formatMB(item.file.size);
+    meta.textContent = item.message || formatSize(item.file.size);
 
     info.append(name, meta);
     row.appendChild(info);
 
     if (item.state === 'done') {
       const link = document.createElement('a');
-      link.className = 'download';
+      link.className = 'alda-btn alda-btn-accent alda-btn-sm';
       link.href = item.url;
       link.download = cleanedName(item.file.name);
       link.textContent = 'Download';
@@ -105,7 +107,7 @@
     } else if (!busy && item.state !== 'working') {
       const remove = document.createElement('button');
       remove.type = 'button';
-      remove.className = 'remove';
+      remove.className = 'alda-btn alda-btn-secondary alda-btn-sm';
       remove.textContent = 'Remove';
       remove.setAttribute('aria-label', `Remove ${item.file.name}`);
       remove.addEventListener('click', () => removeItem(item.id));
@@ -188,14 +190,14 @@
   ['dragenter', 'dragover'].forEach((type) =>
     el.drop.addEventListener(type, (event) => {
       event.preventDefault();
-      if (!busy) el.drop.classList.add('over');
+      if (!busy) el.drop.classList.add('drag-over');
     })
   );
 
   ['dragleave', 'drop'].forEach((type) =>
     el.drop.addEventListener(type, (event) => {
       event.preventDefault();
-      el.drop.classList.remove('over');
+      el.drop.classList.remove('drag-over');
     })
   );
 
@@ -258,7 +260,7 @@
         item.bytes = bytes;
         item.url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
         item.state = 'done';
-        item.message = `Cleaned – ${pageCount} page${pageCount === 1 ? '' : 's'}, ${formatMB(bytes.length)}`;
+        item.message = `Cleaned – ${pageCount} page${pageCount === 1 ? '' : 's'}, ${formatSize(bytes.length)}`;
       } catch (err) {
         item.state = 'error';
         item.message = describeError(err);
